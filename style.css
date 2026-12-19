@@ -1,0 +1,416 @@
+/* ---------- Colors and fonts (change the look here) ---------- */
+:root {
+  --bg: #f7f5fb;          /* soft lilac white */
+  --surface: #ffffff;
+  --ink: #2a2837;         /* main text */
+  --muted: #6c6879;       /* secondary text */
+  --accent: #6f5fc0;      /* soft violet */
+  --accent-soft: #ece8f8; /* pale violet */
+  --blush: #f6e7ee;       /* pale pink */
+  --sage: #e3efe8;        /* pale green */
+  --line: #e4e0ee;
+
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 1.5rem;
+  background: rgba(247, 245, 251, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+section {
+  padding: 3.5rem 0;
+  scroll-margin-top: 4.5rem; /* keeps headings clear of the sticky header */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.85rem;
+  margin-bottom: 1.25rem;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 38rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 6rem 0 4rem;
+  overflow: visible;
+}
+
+/* two soft shapes in the background */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.hero::before {
+  width: 15rem;
+  height: 15rem;
+  top: 2rem;
+  right: -2rem;
+  background: var(--blush);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.hero::after {
+  width: 12rem;
+  height: 12rem;
+  bottom: 0;
+  left: -3rem;
+  background: var(--accent-soft);
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(14px, -18px); }
+}
+
+.hero-text {
+  animation: fade-up 0.9s ease both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+h1 {
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #5d4eab;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(111, 95, 192, 0.25);
+}
+
+.btn-soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.btn-soft:hover {
+  background: #e0daf4;
+  transform: translateY(-2px);
+}
+
+/* ---------- Education card ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.5rem 1.75rem;
+  max-width: 34rem;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-line {
+  margin: 0;
+  color: var(--ink);
+}
+
+.card-meta {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Skills ---------- */
+.group-title {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 1.5rem 0 0.6rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #4d3f99;
+  font-weight: 500;
+  font-size: 0.97rem;
+  transition: transform 0.2s ease;
+}
+
+.chips li:hover {
+  transform: translateY(-2px);
+}
+
+.chips-learning li {
+  background: var(--sage);
+  color: #2f6247;
+}
+
+/* ---------- Interests ---------- */
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.interest-grid li {
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.interest-grid li:nth-child(odd):hover {
+  border-color: var(--accent);
+}
+
+.interest-grid li:nth-child(even):hover {
+  border-color: #d58aa8;
+}
+
+.interest-grid li:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Contact ---------- */
+.contact-list {
+  list-style: none;
+  margin: 1.25rem 0 1.75rem;
+  padding: 0;
+  max-width: 34rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.contact-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  min-width: 5.5rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 2.5rem 1rem 3rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  margin: 0 auto;
+}
+
+/* ---------- Gentle scroll fade-in (only when the script runs) ---------- */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js-ready .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  .site-header {
+    padding: 0.75rem 1.1rem;
+  }
+
+  main {
+    padding: 0 1.1rem;
+  }
+
+  section {
+    padding: 2.75rem 0;
+  }
+
+  .hero {
+    padding: 4rem 0 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .card,
+  .contact-list li {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+/* ---------- Respect people who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

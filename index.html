@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eshwari Kale | Portfolio</title>
+  <meta name="description" content="Portfolio of Eshwari Kale, a first-year B.Tech Information Technology student learning programming and web development.">
+
+  <!-- Fonts (free, from Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Connects this page to the style.css file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation: each link jumps smoothly to a section -->
+  <header class="site-header">
+    <a class="logo" href="#top">Eshwari Kale</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero / introduction -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Eshwari Kale</h1>
+        <p class="hero-sub">First-year B.Tech Information Technology student, learning to build for the web.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-soft" href="#about">About me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. About Me -->
+    <section id="about" class="reveal">
+      <h2>About me</h2>
+      <p>
+        Hi, I’m Eshwari Kale, a first-year B.Tech Information Technology student at
+        Vidya Pratishthans College of Engineering, Baramati. I’m interested in technology,
+        programming and exploring web development.
+      </p>
+      <p>
+        I’m currently building my technical knowledge and looking forward to learning
+        new skills, working on projects and collaborating with others.
+      </p>
+    </section>
+
+    <!-- 2. Education -->
+    <section id="education" class="reveal">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>B.Tech in Information Technology</h3>
+        <p class="card-line">Vidya Pratishthans College of Engineering, Baramati</p>
+        <p class="card-meta">First year</p>
+      </div>
+    </section>
+
+    <!-- 3. Skills -->
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+
+      <h3 class="group-title">Technical</h3>
+      <ul class="chips">
+        <li>Python</li>
+        <li>Basic Programming</li>
+        <li>Problem Solving</li>
+      </ul>
+
+      <h3 class="group-title">Personal</h3>
+      <ul class="chips">
+        <li>Communication</li>
+        <li>Teamwork</li>
+      </ul>
+
+      <h3 class="group-title">Currently learning</h3>
+      <ul class="chips chips-learning">
+        <li>Web Development</li>
+      </ul>
+    </section>
+
+    <!-- 4. My Interests -->
+    <section id="interests" class="reveal">
+      <h2>My interests</h2>
+      <ul class="interest-grid">
+        <li>Exploring new technologies</li>
+        <li>Sketching and painting</li>
+        <li>Creative projects</li>
+        <li>Learning new things</li>
+        <li>Personal development</li>
+      </ul>
+    </section>
+
+    <!-- 5. Contact -->
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <p>I’d be happy to connect. You can reach me here:</p>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Email</span>
+          <a href="mailto:eshwarikale032@gmail.com">eshwarikale032@gmail.com</a>
+        </li>
+        <li>
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/eshwari-kale-643850427" target="_blank" rel="noopener">Eshwari Kale on LinkedIn</a>
+        </li>
+        <li>
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/Eshwari03" target="_blank" rel="noopener">github.com/Eshwari03</a>
+        </li>
+      </ul>
+
+      <a class="btn btn-primary" href="mailto:eshwarikale032@gmail.com">Send an email</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Eshwari Kale. Built with HTML, CSS and a little JavaScript.</p>
+  </footer>
+
+  <!-- Small script: fades sections in gently as you scroll.
+       The site still works fully if this script does not run. -->
+  <script>
+    (function () {
+      var sections = document.querySelectorAll('.reveal');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!('IntersectionObserver' in window) || reduceMotion) {
+        return; // sections simply stay visible
+      }
+
+      document.documentElement.classList.add('js-ready');
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      sections.forEach(function (section) { observer.observe(section); });
+    })();
+  </script>
+
+</body>
+</html>
